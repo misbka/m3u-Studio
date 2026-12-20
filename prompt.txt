@@ -1,3 +1,0 @@
-criar editor de m3u semelhate a https://github.com/arazgray/awesome-m3u-editor
-criar me eléctron
-visual bonito e profissional app
