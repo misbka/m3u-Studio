@@ -1,0 +1,51 @@
+{
+  "name": "m3u-studio",
+  "productName": "M3U Studio",
+  "version": "1.0.0",
+  "description": "Editor de playlists M3U/M3U8 para IPTV",
+  "main": "main.js",
+  "author": "M3U Studio",
+  "license": "MIT",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.m3ustudio.app",
+    "productName": "M3U Studio",
+    "copyright": "M3U Studio",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "main.js",
+      "preload.js",
+      "src/**/*",
+      "package.json"
+    ],
+    "win": {
+      "icon": "build/icon.png",
+      "target": [
+        { "target": "nsis", "arch": ["x64"] },
+        { "target": "portable", "arch": ["x64"] }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "M3U Studio",
+      "artifactName": "M3U-Studio-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "M3U-Studio-Portable-${version}.${ext}"
+    }
+  }
+}

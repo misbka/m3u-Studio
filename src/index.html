@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: http: https:;">
+  <title>M3U Studio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="titlebar">
+    <div class="brand">
+      <svg class="brand-logo" viewBox="0 0 24 24" aria-hidden="true">
+        <defs>
+          <linearGradient id="brandGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#7b8bff"/>
+            <stop offset="100%" stop-color="#22d3ee"/>
+          </linearGradient>
+        </defs>
+        <rect x="1.5" y="1.5" width="21" height="21" rx="6.5" fill="url(#brandGrad)" opacity="0.16"/>
+        <rect x="1.5" y="1.5" width="21" height="21" rx="6.5" fill="none" stroke="url(#brandGrad)" stroke-opacity="0.55"/>
+        <path d="M7.2 7.2 L14.6 12 L7.2 16.8 Z" fill="url(#brandGrad)"/>
+        <path d="M16.2 8.8h2.4M16.2 12h2.4M16.2 15.2h2.4" stroke="#9aa7c7" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      <span>M3U Studio</span>
+    </div>
+    <div class="titlebar-file" id="projectName">Nova playlist</div>
+  </header>
+
+  <div class="toolbar">
+    <div class="toolbar-group">
+      <button id="btnOpen" class="btn btn-primary" data-i18n-title="titleOpen" title="Abrir arquivos M3U/M3U8 (Ctrl+O)">
+        <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+        <span data-i18n="open">Abrir</span>
+      </button>
+      <button id="btnSave" class="btn" data-i18n-title="titleSave" title="Salvar playlist M3U (Ctrl+S)">
+        <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-i18n="save">Salvar M3U</span>
+      </button>
+      <span class="toolbar-sep"></span>
+      <button id="btnImport" class="btn btn-ghost" data-i18n-title="titleImport" title="Importar projeto (JSON)" data-i18n="titleImport">Importar</button>
+      <button id="btnExport" class="btn btn-ghost" data-i18n-title="titleExport" title="Exportar projeto (JSON)" data-i18n="titleExport">Exportar</button>
+      <button id="btnHeader" class="btn btn-ghost" data-i18n-title="titleHeader" title="Editar cabeçalho #EXTM3U" data-i18n="header">Cabeçalho</button>
+    </div>
+
+    <div class="search">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M16 16l4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <input id="search" type="search" data-i18n-placeholder="searchPlaceholder" placeholder="Buscar canais em todos os grupos..." autocomplete="off" spellcheck="false">
+      <kbd>Ctrl F</kbd>
+    </div>
+
+    <div class="toolbar-group toolbar-right">
+      <button id="btnCheck" class="btn" data-i18n-title="titleCheck" title="Verificar os canais selecionados (ou os do grupo atual)">
+        <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M3 12h4l2.5-7 5 14 2.5-7h4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-i18n="check">Verificar</span>
+      </button>
+      <button id="btnRename" class="btn" data-i18n-title="titleRename" title="Renomear canais selecionados em massa">
+        <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><path d="M4 20h4l10-10-4-4L4 16v4zM13.5 6.5l4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span data-i18n="rename">Renomear</span>
+      </button>
+      <button id="btnClear" class="btn btn-danger-ghost" data-i18n-title="titleClear" title="Limpar a playlist atual" data-i18n="clear">Limpar</button>
+      <button id="btnSettings" class="btn" data-i18n-title="titleSettings" title="Configurações" aria-label="Configurações">
+        <svg viewBox="0 0 24 24" class="ico" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.8v2.4M12 18.8v2.4M2.8 12h2.4M18.8 12h2.4M5.5 5.5l1.7 1.7M16.8 16.8l1.7 1.7M18.5 5.5l-1.7 1.7M7.2 16.8l-1.7 1.7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  </div>
+
+  <main class="layout">
+    <aside class="sidebar">
+      <div class="panel-head">
+        <span data-i18n="groups">Grupos</span>
+        <div class="panel-actions">
+          <button id="btnSortGroups" class="icon-btn wide" data-i18n-title="titleSortGroups" title="Ordenar grupos em ordem alfabética (A–Z)" data-i18n="sortAZ">A–Z</button>
+          <button id="btnAddGroup" class="icon-btn accent" data-i18n-title="titleAddGroup" title="Novo grupo">+</button>
+        </div>
+      </div>
+      <ul id="groupList" class="group-list"></ul>
+    </aside>
+
+    <section class="content">
+      <div class="list-head">
+        <div class="list-title">
+          <h2 id="viewTitle" data-i18n="allChannels">Todos os canais</h2>
+          <span id="viewCount" class="count-pill">0</span>
+        </div>
+        <div class="list-tools">
+          <button id="btnAddChannel" class="btn btn-sm" data-i18n-title="titleAddChannel" title="Adicionar canal ao grupo atual" data-i18n="addChannel">+ Canal</button>
+          <button id="sortName" class="btn btn-sm" data-i18n-title="titleSortName" title="Ordenar canais por nome" data-i18n="sortAZ">A–Z</button>
+          <button id="sortStatus" class="btn btn-sm" data-i18n-title="titleSortStatus" title="Ordenar canais por status" data-i18n="sortStatus">Status</button>
+        </div>
+      </div>
+      <div class="table-wrap" id="tableWrap">
+        <div class="channel-list" id="channelList"></div>
+        <div class="empty-state hidden" id="emptyState"></div>
+      </div>
+    </section>
+
+    <aside class="details" id="details"></aside>
+  </main>
+
+  <footer class="statusbar">
+    <div class="stat-left">
+      <span id="statGroups">0 grupos</span>
+      <span id="statChannels">0 canais</span>
+      <span id="statSelected">0 selecionados</span>
+    </div>
+    <div id="statTask" data-i18n="ready">Pronto</div>
+  </footer>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+  </div>
+
+  <div class="loading-overlay hidden" id="loadingOverlay">
+    <div class="spinner"></div>
+    <div id="loadingText" data-i18n="loading">Carregando...</div>
+  </div>
+
+  <div class="drop-overlay hidden" id="dropOverlay">
+    <div class="drop-box" data-i18n="dropHint">Solte os arquivos .m3u aqui</div>
+  </div>
+
+  <div class="toasts" id="toasts"></div>
+
+  <script src="parser.js"></script>
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
