@@ -1,68 +1,70 @@
 # M3U Studio
 
-Editor de playlists M3U/M3U8 para IPTV, feito em Electron. Interface escura e moderna, com lista virtualizada para aguentar playlists grandes sem travar o sistema.
+![](https://i.ibb.co/BH7MX97K/Captura-de-tela-2026-12-20-112252.png)
 
-## Recursos
+M3U/M3U8 playlist editor for IPTV, built with Electron. Features a modern dark interface and a virtualized list designed to handle large playlists without slowing down your system.
 
-- Abrir vários arquivos `.m3u`/`.m3u8` (substituir ou mesclar), por botão, atalho `Ctrl+O` ou arrastando arquivos para a janela.
-- Editar canais: nome, grupo, URL, `tvg-id`, `tvg-name`, `tvg-logo`, duração, atributos extras e linhas extras.
-- Gerenciar grupos: criar, renomear, excluir, reordenar por arrastar e mover canais entre grupos.
-- Busca em todos os grupos, seleção múltipla (`Ctrl`/`Shift`), renomear em massa com prévia e numeração.
-- Verificação de streams com status por canal (OK, timeout, erro, etc.).
-- Ordenar por nome ou por status.
-- Editar o cabeçalho `#EXTM3U` (ex.: `url-tvg`).
-- Salvar `.m3u`, importar/exportar projeto em JSON, backup automático antes de limpar.
-- Salvamento automático do estado do app.
-- **Idiomas:** Português (Brasil), English e Español, nas Configurações.
-- **VLC:** configure o caminho do `vlc.exe` nas Configurações e clique duas vezes em um canal para abri-lo no VLC.
-- **Logo:** botão ao lado do campo `tvg-logo` que pesquisa `"<nome do canal> logo png"` no Google Imagens pelo navegador.
+## Features
 
-## Requisitos
+- Open multiple `.m3u`/`.m3u8` files (replace or merge), using the button, the `Ctrl+O` shortcut, or by dragging files into the window.
+- Edit channels: name, group, URL, `tvg-id`, `tvg-name`, `tvg-logo`, duration, extra attributes, and additional lines.
+- Manage groups: create, rename, delete, reorder by dragging, and move channels between groups.
+- Search across all groups, multi-selection (`Ctrl`/`Shift`), and bulk renaming with preview and numbering.
+- Stream checking with per-channel status indicators (OK, timeout, error, etc.).
+- Sort by name or status.
+- Edit the `#EXTM3U` header (e.g., `url-tvg`).
+- Save `.m3u` files, import/export projects in JSON format, and automatically back up data before clearing it.
+- Automatic app state saving.
+- **Languages:** Portuguese (Brazil), English, and Spanish, available in Settings.
+- **VLC:** Set the path to `vlc.exe` in Settings and double-click a channel to open it in VLC.
+- **Logo:** A button next to the `tvg-logo` field searches Google Images in your browser for `"<channel name> logo png"`.
+
+## Requirements
 
 - Windows 10/11 (x64)
-- [Node.js](https://nodejs.org/) 18 ou mais recente
-- VLC (opcional, para abrir canais com duplo clique)
+- [Node.js](https://nodejs.org/) 18 or later
+- VLC (optional, for opening channels with a double-click)
 
-## Como rodar
+## How to Run
 
 ```bash
 npm install
 npm start
 ```
 
-## Gerar o instalador
+## Building the Installer
 
 ```bash
 npm run dist
 ```
 
-Os arquivos são gerados em `dist/`:
+The files are generated in the `dist/` directory:
 
-- `M3U-Studio-Setup-1.0.0.exe` — instalador (NSIS)
-- `M3U-Studio-Portable-1.0.0.exe` — versão portátil
+- `M3U-Studio-Setup-1.0.0.exe` — installer (NSIS)
+- `M3U-Studio-Portable-1.0.0.exe` — portable version
 
-## Estrutura
+## Project Structure
 
-```
-main.js          processo principal (janelas, arquivos, VLC, verificação de streams)
-preload.js       ponte segura entre o renderer e o main
+```text
+main.js          main process (windows, files, VLC, stream checking)
+preload.js       secure bridge between the renderer and the main process
 src/index.html   interface
-src/styles.css   tema e layout
-src/parser.js    leitura e escrita de M3U/M3U8
-src/i18n.js      traduções (pt-BR, en, es)
-src/app.js       lógica da interface
-build/icon.png   ícone do app
+src/styles.css   theme and layout
+src/parser.js    M3U/M3U8 parsing and writing
+src/i18n.js      translations (pt-BR, en, es)
+src/app.js       interface logic
+build/icon.png   app icon
 ```
 
-## Atalhos
+## Keyboard Shortcuts
 
-| Atalho | Ação |
+| Shortcut | Action |
 | --- | --- |
-| `Ctrl+O` | Abrir playlist |
-| `Ctrl+S` | Salvar M3U |
-| `Ctrl+F` | Buscar canais |
-| Duplo clique no canal | Abrir no VLC |
+| `Ctrl+O` | Open playlist |
+| `Ctrl+S` | Save M3U |
+| `Ctrl+F` | Search channels |
+| Double-click a channel | Open in VLC |
 
-## Licença
+## License
 
 MIT
